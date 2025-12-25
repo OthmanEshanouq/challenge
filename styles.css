@@ -1,0 +1,354 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.effects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.effect-section {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.effect-section h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+/* Effect 1: Hover Cards */
+.card-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    z-index: 2;
+    transform: rotateY(0deg);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 1;
+    transform: rotateY(180deg);
+    opacity: 0;
+}
+
+.card-wrapper:hover .card-front {
+    transform: rotateY(180deg);
+    opacity: 0;
+}
+
+.card-wrapper:hover .card-back {
+    transform: rotateY(0deg);
+    opacity: 1;
+}
+
+/* Effect 2: Jumping Button */
+.jump-button {
+    display: block;
+    margin: 0 auto;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.jump-button:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+}
+
+.jump-button:active {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.curl-button {
+    display: block;
+    margin: 20px auto 0;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+    transform-origin: top right;
+    overflow: visible;
+}
+
+.curl-button:hover {
+    transform: rotate(-8deg) translateX(-15px) translateY(-8px);
+    box-shadow: -10px 10px 25px rgba(0, 0, 0, 0.3), 
+                -5px 5px 15px rgba(245, 87, 108, 0.5);
+}
+
+.curl-button::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(225deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+    border-radius: 0 0 0 100%;
+    transform: rotate(45deg);
+    transform-origin: top right;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.curl-button:hover::before {
+    opacity: 1;
+}
+
+/* Effect 3: Image Hover Transition */
+.image-card {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card-image-default {
+    opacity: 1;
+    z-index: 1;
+}
+
+.card-image-hover {
+    opacity: 0;
+    z-index: 2;
+}
+
+.image-card:hover .image-container {
+    transform: scale(1.1);
+}
+
+.image-card:hover .card-image-default {
+    opacity: 0;
+}
+
+.image-card:hover .card-image-hover {
+    opacity: 1;
+}
+
+/* Effect 4: Black & White to Color */
+.bw-image-wrapper {
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.bw-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.bw-image-wrapper:hover .bw-image {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+}
+
+/* Effect 5: Ken Burns Left */
+.kenburns-wrapper {
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.kenburns-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1) translateX(0);
+    transition: transform 8s ease-out;
+}
+
+.kenburns-wrapper:hover .kenburns-image {
+    transform: scale(1.3) translateX(-15%);
+}
+
+/* Effect 6: Scroll Up/Down Card */
+.scroll-card-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.scroll-card-front,
+.scroll-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease;
+    backface-visibility: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.scroll-card-front {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+    color: white;
+    z-index: 2;
+    transform: translateY(0);
+    border-radius: 15px 15px 0 0;
+}
+
+.scroll-card-front .hover-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+.scroll-card-back {
+    background: linear-gradient(135deg, #5cb3cc 0%, #4a9db8 100%);
+    color: white;
+    z-index: 1;
+    transform: translateY(100%);
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: 0;
+}
+
+.scroll-card-back .small-paragraph {
+    font-size: 0.9rem;
+    text-align: left;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.scroll-card-back .scroll-card-button {
+    align-self: flex-start;
+    padding: 10px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 0;
+}
+
+.scroll-card-button:hover {
+    background: white;
+    color: #4a90e2;
+    transform: scale(1.05);
+}
+
+.scroll-card-wrapper:hover .scroll-card-front {
+    transform: translateY(-100%);
+    z-index: 1;
+}
+
+.scroll-card-wrapper:hover .scroll-card-back {
+    transform: translateY(0);
+    z-index: 2;
+}
